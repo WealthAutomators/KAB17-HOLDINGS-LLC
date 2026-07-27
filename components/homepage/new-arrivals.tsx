@@ -21,7 +21,9 @@ export function NewArrivals() {
         />
         <Carousel slidesToShow={4} className="mt-4 px-8">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <div key={product.id} className="px-1.5 transition-transform duration-300 hover:-translate-y-1">
+              <ProductCard product={product} />
+            </div>
           ))}
         </Carousel>
       </Container>

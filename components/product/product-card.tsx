@@ -46,7 +46,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted shadow-sm shadow-primary/5">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-md border border-border bg-muted transition-shadow duration-300 group-hover:shadow-[0_10px_28px_rgba(34,34,34,0.08)]">
           <Link href={`/product/${product.slug}`} className="block h-full w-full">
             <Image
               src={product.images[0]}

@@ -2,16 +2,14 @@ import { NavLink } from "@/types";
 
 export const leftNavLinks: NavLink[] = [
   { label: "Home", href: "/" },
+  { label: "Shop", href: "/shop" },
   { label: "Collections", href: "/categories" },
-  { label: "Featured", href: "/shop?sort=featured" },
-  { label: "Deals", href: "/shop?sort=sale" },
+  { label: "New", href: "/new-arrivals" },
+  { label: "Lifestyle", href: "/about" },
+  { label: "Sale", href: "/shop?sort=sale" },
 ];
 
-export const rightNavLinks: NavLink[] = [
-  { label: "New Arrivals", href: "/new-arrivals" },
-  { label: "Support", href: "/faq" },
-  { label: "Contact", href: "/contact" },
-];
+export const rightNavLinks: NavLink[] = [];
 
 /** Combined links for mobile menu and any legacy consumers */
 export const navigationLinks: NavLink[] = [...leftNavLinks, ...rightNavLinks];
@@ -23,11 +21,19 @@ export const utilityBarLinks: { label: string; href: string }[] = [];
 export const footerLinks = {
   products: [
     { label: "Shop All", href: "/shop" },
-    { label: "Collections", href: "/categories" },
     { label: "New Arrivals", href: "/new-arrivals" },
     { label: "Best Sellers", href: "/best-sellers" },
+    { label: "Sale", href: "/shop?sort=sale" },
     { label: "Electronics", href: "/categories/electronics" },
     { label: "Home & Kitchen", href: "/categories/home-kitchen" },
+  ],
+  collections: [
+    { label: "Modern Living", href: "/categories/home-kitchen" },
+    { label: "Home Office", href: "/categories/office-supplies" },
+    { label: "Kitchen Favorites", href: "/shop?sort=featured" },
+    { label: "Outdoor Collection", href: "/categories/sports-outdoors" },
+    { label: "Beauty Rituals", href: "/categories/beauty" },
+    { label: "All Collections", href: "/categories" },
   ],
   company: [
     { label: "About Us", href: "/about" },

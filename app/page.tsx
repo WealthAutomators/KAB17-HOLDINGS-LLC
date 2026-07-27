@@ -1,11 +1,11 @@
 import { HeroBanner } from "@/components/homepage/hero-banner";
 import { FeaturedCollections } from "@/components/homepage/featured-collections";
+import { FeaturedProducts } from "@/components/homepage/featured-products";
+import { LifestyleInspiration } from "@/components/homepage/lifestyle-inspiration";
 import { NewArrivals } from "@/components/homepage/new-arrivals";
-import { FloatingPromoCards } from "@/components/homepage/floating-promo-cards";
-import { BestSellers } from "@/components/homepage/best-sellers";
-import { CategoryCarousel } from "@/components/homepage/category-carousel";
-import { LifestyleBanner } from "@/components/homepage/lifestyle-banner";
+import { ShopByCategory } from "@/components/homepage/shop-by-category";
 import { CustomerReviews } from "@/components/homepage/customer-reviews";
+import { InstagramGallery } from "@/components/homepage/instagram-gallery";
 import { Newsletter } from "@/components/homepage/newsletter";
 
 export default function HomePage() {
@@ -13,12 +13,12 @@ export default function HomePage() {
     <>
       <HeroBanner />
       <FeaturedCollections />
+      <FeaturedProducts />
+      <LifestyleInspiration />
       <NewArrivals />
-      <FloatingPromoCards />
-      <BestSellers />
-      <CategoryCarousel />
-      <LifestyleBanner />
+      <ShopByCategory />
       <CustomerReviews />
+      <InstagramGallery />
       <Newsletter />
     </>
   );

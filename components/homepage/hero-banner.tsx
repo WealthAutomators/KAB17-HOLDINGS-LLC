@@ -3,101 +3,109 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
-import { heroSlides } from "@/data/homepage";
+import { heroProductStripSlugs, heroSlides } from "@/data/homepage";
 import { company } from "@/data/company";
+import { getProductsBySlugs } from "@/data/products";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
+import { formatPrice } from "@/lib/format";
 
 export function HeroBanner() {
   const slide = heroSlides[0];
+  const stripProducts = getProductsBySlugs(heroProductStripSlugs);
+  const headlineLines = slide.headline.split("\n");
 
   return (
-    <section className="relative min-h-[92vh] overflow-hidden pt-24 sm:pt-28">
-      <div className="pointer-events-none absolute inset-0 mesh-bg" />
-      <div className="pointer-events-none absolute -left-24 top-28 h-80 w-80 rounded-full bg-primary/20 blur-3xl" />
-      <div className="pointer-events-none absolute -right-20 bottom-16 h-96 w-96 rounded-full bg-secondary/15 blur-3xl" />
-      <div className="pointer-events-none absolute left-1/2 top-1/4 h-72 w-72 -translate-x-1/2 rounded-full bg-highlight/15 blur-3xl" />
+    <section className="bg-background">
+      <div className="relative h-[65vh] min-h-[420px] w-full overflow-hidden">
+        <Image
+          src={slide.image}
+          alt={headlineLines.join(" ")}
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
 
-      <Container className="relative grid items-center gap-12 pb-20 lg:grid-cols-2 lg:gap-16 lg:pb-28">
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-xl"
-        >
-          <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
-            {company.tagline}
-          </p>
-          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]">
-            {slide.headline}
-          </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {slide.description}
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="min-w-[160px]">
-              <Link href={slide.ctaLink}>{slide.ctaText}</Link>
-            </Button>
-            {slide.secondaryCtaText && slide.secondaryCtaLink && (
-              <Button asChild size="lg" variant="secondary" className="min-w-[180px]">
-                <Link href={slide.secondaryCtaLink}>{slide.secondaryCtaText}</Link>
+        <Container className="relative flex h-full items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-xl py-10"
+          >
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75">
+              {company.tagline}
+            </p>
+            <h1 className="font-display text-4xl leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
+              {headlineLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </h1>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-white/90 sm:text-lg">
+              {slide.description}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button
+                asChild
+                size="lg"
+                className="min-w-[160px] border border-white bg-white text-primary hover:border-secondary hover:bg-secondary hover:text-white"
+              >
+                <Link href={slide.ctaLink}>{slide.ctaText}</Link>
               </Button>
-            )}
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 36, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.85, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-lg lg:max-w-none"
-        >
-          {/* Floating glass accent cards */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            className="glass-panel absolute -right-2 top-8 z-10 hidden rounded-2xl p-3 sm:block lg:-right-6"
-          >
-            <div className="h-16 w-16 overflow-hidden rounded-xl bg-muted">
-              <Image
-                src="/products/wireless-earbuds-1.jpg"
-                alt=""
-                width={64}
-                height={64}
-                className="h-full w-full object-cover"
-              />
+              {slide.secondaryCtaText && slide.secondaryCtaLink && (
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="min-w-[180px] border-white bg-transparent text-white hover:border-white hover:bg-white hover:text-primary"
+                >
+                  <Link href={slide.secondaryCtaLink}>{slide.secondaryCtaText}</Link>
+                </Button>
+              )}
             </div>
           </motion.div>
+        </Container>
+      </div>
 
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-muted shadow-2xl shadow-primary/15 sm:aspect-[5/6]">
-            <Image
-              src={slide.image}
-              alt={slide.headline}
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 1024px) 90vw, 45vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-white/10" />
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, x: -12, y: 12 }}
-            animate={{ opacity: 1, x: 0, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="glass-panel-strong absolute -bottom-4 left-4 flex max-w-[240px] items-center gap-3 rounded-2xl p-4 sm:left-0 sm:bottom-10"
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
-              <Star className="h-4 w-4 fill-current" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-foreground">★ Trusted Marketplace</p>
-              <p className="text-xs text-muted-foreground">Premium products, seamless delivery</p>
-            </div>
-          </motion.div>
-        </motion.div>
+      <Container className="py-8 md:py-10">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          {stripProducts.map((product, index) => (
+            <motion.div
+              key={product.id}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.15 + index * 0.06 }}
+            >
+              <Link
+                href={`/product/${product.slug}`}
+                className="group flex items-center gap-3 border border-border bg-card p-2.5 transition-colors hover:border-secondary/40"
+              >
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden bg-muted sm:h-[72px] sm:w-[72px]">
+                  <Image
+                    src={product.images[0]}
+                    alt={product.name}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="72px"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium text-foreground group-hover:text-secondary">
+                    {product.name}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {formatPrice(product.salePrice ?? product.price)}
+                  </p>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
       </Container>
     </section>
   );

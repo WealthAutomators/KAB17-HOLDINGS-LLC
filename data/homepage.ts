@@ -8,15 +8,22 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "1",
     image: "/hero/hero-1.jpg",
-    headline: "The New Standard For Everyday Shopping.",
+    headline: "Beautiful Spaces.\nThoughtfully Curated.",
     description:
-      "Discover premium products across every category with a faster, cleaner and more enjoyable shopping experience.",
+      "Premium products designed to elevate every room, every workspace and every moment.",
     ctaText: "Shop Collection",
     ctaLink: "/shop",
-    secondaryCtaText: "Discover New Arrivals",
+    secondaryCtaText: "Explore New Arrivals",
     secondaryCtaLink: "/new-arrivals",
   },
 ];
+
+export const heroProductStripSlugs = [
+  "sculptural-table-lamp",
+  "ceramic-pour-over-set",
+  "cashmere-throw-blanket",
+  "noise-cancelling-headphones",
+] as const;
 
 export const features: Feature[] = [
   {
@@ -48,32 +55,109 @@ export const features: Feature[] = [
 export const featuredCollections = [
   {
     id: "1",
-    title: "Smart Living",
-    subtitle: "Connected tech that simplifies your routine",
-    href: "/categories/electronics",
-    image: "/categories/electronics.jpg",
-  },
-  {
-    id: "2",
-    title: "Home Refresh",
-    subtitle: "Refined tools for modern spaces",
+    title: "Modern Living",
+    subtitle: "Refined pieces for elevated interiors",
+    label: "Home",
     href: "/categories/home-kitchen",
     image: "/categories/home-kitchen.jpg",
   },
   {
+    id: "2",
+    title: "Home Office",
+    subtitle: "Calm, considered workspace essentials",
+    label: "Office",
+    href: "/categories/office-supplies",
+    image: "/categories/office-supplies.jpg",
+  },
+  {
     id: "3",
-    title: "Daily Essentials",
-    subtitle: "Beauty, wellness, and everyday rituals",
+    title: "Kitchen Favorites",
+    subtitle: "Tools and tableware for daily rituals",
+    label: "Kitchen",
+    href: "/shop?sort=featured",
+    image: "/banners/featured.jpg",
+  },
+  {
+    id: "4",
+    title: "Outdoor Collection",
+    subtitle: "Gear for movement and open air",
+    label: "Outdoor",
+    href: "/categories/sports-outdoors",
+    image: "/categories/sports-outdoors.jpg",
+  },
+];
+
+export const lifestyleBlocks = [
+  {
+    id: "1",
+    label: "At Home",
+    title: "Designed Around Everyday Moments.",
+    description:
+      "From morning light in the living room to quiet evenings at the table, our edits are built around how you actually live — warm materials, thoughtful forms, and pieces that earn their place.",
+    ctaText: "Discover More",
+    ctaLink: "/shop",
+    image: "/banners/lifestyle.jpg",
+    reverse: false,
+  },
+  {
+    id: "2",
+    label: "At Work",
+    title: "Spaces That Work As Beautifully As You Do.",
+    description:
+      "Create a desk that feels intentional. Soft lighting, refined organizers, and tech that disappears into the room — so focus comes easier and the day feels more composed.",
+    ctaText: "Discover More",
+    ctaLink: "/categories/office-supplies",
+    image: "/banners/about.jpg",
+    reverse: true,
+  },
+];
+
+export const shopByCategoryCards = [
+  {
+    id: "1",
+    name: "Home",
+    href: "/categories/home-kitchen",
+    image: "/categories/home-kitchen.jpg",
+  },
+  {
+    id: "2",
+    name: "Kitchen",
+    href: "/categories/home-kitchen",
+    image: "/banners/featured.jpg",
+  },
+  {
+    id: "3",
+    name: "Technology",
+    href: "/categories/electronics",
+    image: "/categories/electronics.jpg",
+  },
+  {
+    id: "4",
+    name: "Office",
+    href: "/categories/office-supplies",
+    image: "/categories/office-supplies.jpg",
+  },
+  {
+    id: "5",
+    name: "Beauty",
     href: "/categories/beauty",
     image: "/categories/beauty.jpg",
   },
   {
-    id: "4",
-    title: "Work & Play",
-    subtitle: "Gear for desks, workouts, and downtime",
-    href: "/categories/office-supplies",
-    image: "/categories/office-supplies.jpg",
+    id: "6",
+    name: "Travel",
+    href: "/categories/fashion-accessories",
+    image: "/categories/fashion-accessories.jpg",
   },
+];
+
+export const instagramGallery = [
+  { id: "1", image: "/instagram/1.jpg", href: "/shop", alt: "Curated living room vignette" },
+  { id: "2", image: "/instagram/2.jpg", href: "/shop", alt: "Morning kitchen styling" },
+  { id: "3", image: "/instagram/3.jpg", href: "/new-arrivals", alt: "Workspace with soft light" },
+  { id: "4", image: "/instagram/4.jpg", href: "/categories/beauty", alt: "Beauty ritual flatlay" },
+  { id: "5", image: "/instagram/5.jpg", href: "/categories/home-kitchen", alt: "Dining table setting" },
+  { id: "6", image: "/instagram/6.jpg", href: "/shop?sort=featured", alt: "Weekend lifestyle moment" },
 ];
 
 export const floatingPromos = [
@@ -104,10 +188,10 @@ export const floatingPromos = [
 ];
 
 export const editorialBanner = {
-  title: "Designed Around Modern Living.",
+  title: "Designed Around Everyday Moments.",
   description:
     "Explore products that simplify work, home and everyday life.",
-  ctaText: "Browse Products",
+  ctaText: "Discover More",
   ctaLink: "/shop",
   image: "/banners/lifestyle.jpg",
 };
@@ -117,8 +201,8 @@ export const dealsEndTime = new Date(Date.now() + 1000 * 60 * 60 * 18).toISOStri
 export const homepageDealsSlugs = [
   "noise-cancelling-headphones",
   "compact-espresso-maker",
-  "smart-body-scale",
-  "air-fryer",
+  "sculptural-table-lamp",
+  "cashmere-throw-blanket",
   "gaming-headset",
   "silk-pillowcase-duo",
 ] as const;
@@ -146,32 +230,34 @@ export const homepageBestsellerSlugs = [
 ] as const;
 
 export const homepageFeaturedSlugs = [
-  "noise-cancelling-headphones",
+  "sculptural-table-lamp",
   "ceramic-pour-over-set",
   "silk-pillowcase-duo",
   "modular-desk-organizer",
-  "compact-espresso-maker",
+  "cashmere-throw-blanket",
   "linen-duvet-cover",
-  "smart-body-scale",
+  "brass-wall-mirror",
   "wireless-earbuds",
   "travel-weekender-bag",
-  "yoga-mat",
+  "scented-candle-trio",
+  "marble-serving-board",
+  "noise-cancelling-headphones",
 ] as const;
 
 export const homepageNewArrivalSlugs = [
-  "noise-cancelling-headphones",
-  "ceramic-pour-over-set",
-  "silk-pillowcase-duo",
-  "modular-desk-organizer",
-  "compact-espresso-maker",
-  "ambient-desk-diffuser",
-  "linen-duvet-cover",
-  "smart-body-scale",
+  "sculptural-table-lamp",
+  "cashmere-throw-blanket",
+  "ceramic-dinnerware-set",
+  "brass-wall-mirror",
+  "wireless-charging-tray",
+  "scented-candle-trio",
+  "sage-plant-pot-set",
+  "rosewood-cutting-board",
 ] as const;
 
 export const promotionalBanner: PromoBanner = {
   id: "1",
-  title: "Premium Without Friction",
+  title: "Curated Without Compromise",
   description:
     "Thoughtful design. Premium materials. Products chosen to elevate everyday living.",
   buttonText: "Browse Products",
@@ -196,9 +282,9 @@ export const bestSellerTabs = [
 ];
 
 export const newsletter = {
-  title: "Join Thousands Of Happy Customers",
+  title: "Join The Community.",
   description:
-    "Get exclusive launches, weekly deals and seasonal collections delivered directly to your inbox.",
+    "Receive curated collections, seasonal launches and exclusive offers.",
   placeholder: "Enter your email address",
   buttonText: "Subscribe",
 };
@@ -212,16 +298,16 @@ export const sortOptions = [
 ];
 
 export const aboutSection = {
-  title: "Built For Modern Life.",
+  title: "Designed Around Everyday Moments.",
   description:
-    "DLKS E-COMM LLC exists for people who want premium products and everyday essentials to work together. We curate electronics, home tools, beauty, fashion, and lifestyle pieces that balance performance with elegance.",
+    "KAB17 HOLDINGS LLC exists for people who want a boutique department store experience online — curated electronics, home tools, beauty, fashion, and lifestyle pieces that balance warmth, performance, and elegance.",
   checklist: [
     "Premium curation across every category",
     "Quality-first selection over endless inventory",
     "Products designed for clarity, comfort, and style",
-    "A shopping experience built around seamless delivery",
+    "A shopping experience built around modern living",
   ],
-  buttonText: "Shop Now",
+  buttonText: "Discover More",
   buttonLink: "/shop",
   image: "/banners/about.jpg",
 };

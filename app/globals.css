@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f8fc;
-  --foreground: #111827;
-  --primary: #4338ca;
+  --background: #faf9f7;
+  --foreground: #222222;
+  --primary: #222222;
   --primary-foreground: #ffffff;
-  --secondary: #9333ea;
+  --secondary: #b7864f;
   --secondary-foreground: #ffffff;
-  --accent: #f97316;
+  --accent: #6d8b74;
   --accent-foreground: #ffffff;
-  --highlight: #06b6d4;
-  --teal: #06b6d4;
-  --muted: #eef2ff;
-  --muted-foreground: #64748b;
-  --border: rgba(67, 56, 202, 0.12);
-  --ring: #4338ca;
-  --card: rgba(255, 255, 255, 0.72);
-  --radius: 16px;
+  --highlight: #b7864f;
+  --teal: #6d8b74;
+  --muted: #f3f1ed;
+  --muted-foreground: #6b7280;
+  --border: #e8e5e1;
+  --ring: #222222;
+  --card: #ffffff;
+  --radius: 8px;
+  --section-alt: #f3f1ed;
 }
 
 @theme inline {
@@ -35,16 +36,17 @@
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-card: var(--card);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-plus-jakarta);
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --color-section-alt: var(--section-alt);
+  --font-sans: var(--font-plus-jakarta);
+  --font-display: var(--font-instrument-serif);
+  --radius-lg: 8px;
+  --radius-xl: 12px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
   font-size: 16px;
   letter-spacing: -0.011em;
 }
@@ -54,7 +56,9 @@ h2,
 h3,
 h4,
 .font-display {
-  font-family: var(--font-plus-jakarta), var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 @keyframes accordion-down {
@@ -87,26 +91,11 @@ body {
   overflow-x: hidden;
 }
 
-.glass-panel {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 8px 32px rgba(67, 56, 202, 0.06);
+.boutique-surface {
+  background: var(--card);
+  border: 1px solid var(--border);
 }
 
-.glass-panel-strong {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 12px 40px rgba(67, 56, 202, 0.08);
-}
-
-.mesh-bg {
-  background:
-    radial-gradient(ellipse at 20% 20%, rgba(67, 56, 202, 0.14), transparent 50%),
-    radial-gradient(ellipse at 80% 10%, rgba(147, 51, 234, 0.1), transparent 45%),
-    radial-gradient(ellipse at 70% 80%, rgba(6, 182, 212, 0.12), transparent 50%),
-    radial-gradient(ellipse at 10% 70%, rgba(249, 115, 22, 0.06), transparent 40%);
+.section-alt {
+  background: var(--section-alt);
 }

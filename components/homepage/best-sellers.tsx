@@ -32,7 +32,7 @@ export function BestSellers() {
                 "rounded-xl px-5 py-2 text-sm font-medium transition-colors",
                 activeTab === tab.slug
                   ? "bg-primary text-white shadow-md shadow-primary/20"
-                  : "glass-panel text-foreground hover:bg-primary hover:text-white"
+                  : "border border-border bg-card text-foreground hover:bg-primary hover:text-white"
               )}
             >
               {tab.label}

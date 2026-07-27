@@ -26,15 +26,15 @@ export default function AboutPage() {
           </div>
           <PageSection title="Our Story">
             <p>
-              {company.name} was founded with a simple mission: deliver premium shopping
-              seamlessly through a modern boutique marketplace. From electronics and smart
-              home tools to beauty, fashion, and lifestyle essentials — we select products that
-              balance performance, design, and lasting quality.
+              {company.name} was founded with a simple mission: bring a contemporary boutique
+              department store experience online. From electronics and home essentials to beauty,
+              fashion, and lifestyle pieces — we select products that balance warmth, performance,
+              and lasting design.
             </p>
             <p className="mt-4">
-              Based in Huntington Station, New York, we partner with trusted suppliers to offer premium
+              Based in Ridgewood, New Jersey, we partner with trusted suppliers to offer premium
               products without compromise. Every piece in our catalog is chosen with intention, and
-              our team is dedicated to making your shopping experience fast, polished, and seamless
+              our team is dedicated to making your shopping experience curated, polished, and seamless
               from browsing to checkout.
             </p>
           </PageSection>

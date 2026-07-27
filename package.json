@@ -1,5 +1,5 @@
 {
-  "name": "dlks-e-comm-llc",
+  "name": "kab17-holdings-llc",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,7 +9,7 @@
     "lint": "eslint",
     "images:unsplash": "node scripts/download-unsplash-images.mjs",
     "images:products": "node scripts/download-product-images.mjs",
-    "images:dlks": "node scripts/download-dlks-new-images.mjs",
+    "images:kab17": "node scripts/download-kab17-new-images.mjs",
     "images:apply": "node scripts/apply-custom-images.mjs",
     "images:homepage": "node scripts/download-homepage-images.mjs"
   },

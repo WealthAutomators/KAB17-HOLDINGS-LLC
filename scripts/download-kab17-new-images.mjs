@@ -1,8 +1,8 @@
 /**
- * Downloads Unsplash images for NEW DLKS products + promo/lifestyle banners only.
+ * Downloads Unsplash images for NEW KAB17 products + hero/lifestyle/instagram banners.
  * Reads UNSPLASH_ACCESS_KEY from env, .env.unsplash, or .env.local — never hardcodes the key.
  *
- * Usage: node scripts/download-dlks-new-images.mjs
+ * Usage: node scripts/download-kab17-new-images.mjs
  */
 import fs from "fs";
 import path from "path";
@@ -29,25 +29,31 @@ function loadEnvLocal() {
 }
 
 const NEW_PRODUCTS = [
-  { slug: "noise-cancelling-headphones", query: "noise cancelling over ear headphones product" },
-  { slug: "ceramic-pour-over-set", query: "ceramic pour over coffee dripper" },
-  { slug: "silk-pillowcase-duo", query: "silk pillowcase luxury bedding" },
-  { slug: "modular-desk-organizer", query: "minimal desk organizer aluminum" },
-  { slug: "compact-espresso-maker", query: "compact espresso machine kitchen" },
-  { slug: "linen-duvet-cover", query: "linen duvet cover bedroom" },
-  { slug: "matte-cookware-set", query: "matte nonstick cookware set" },
-  { slug: "travel-weekender-bag", query: "travel weekender bag navy" },
-  { slug: "smart-body-scale", query: "smart bathroom scale glass" },
-  { slug: "ambient-desk-diffuser", query: "essential oil diffuser modern desk" },
-  { slug: "aquascape-desk-garden", query: "desktop aquascape plant terrarium" },
+  { slug: "sculptural-table-lamp", query: "ceramic table lamp linen shade interior" },
+  { slug: "marble-serving-board", query: "marble serving board cheese platter" },
+  { slug: "cashmere-throw-blanket", query: "cashmere throw blanket sofa beige" },
+  { slug: "ceramic-dinnerware-set", query: "stoneware dinnerware plates sage ceramic" },
+  { slug: "brass-wall-mirror", query: "brass arched wall mirror interior" },
+  { slug: "linen-apron-set", query: "linen kitchen apron natural" },
+  { slug: "wireless-charging-tray", query: "walnut wood wireless charger tray desk" },
+  { slug: "scented-candle-trio", query: "ceramic scented candles lifestyle" },
+  { slug: "canvas-tote-organizer", query: "structured canvas tote bag leather" },
+  { slug: "rosewood-cutting-board", query: "end grain wooden cutting board kitchen" },
+  { slug: "softshell-travel-pillow", query: "memory foam travel neck pillow" },
+  { slug: "sage-plant-pot-set", query: "sage green ceramic plant pots" },
 ];
 
 const BANNER_TARGETS = [
-  { file: "banners/promo-weekend.jpg", query: "shopping deals lifestyle interior", width: 1400 },
-  { file: "banners/promo-editors.jpg", query: "premium product styling flatlay", width: 1400 },
-  { file: "banners/promo-trending.jpg", query: "modern living room lifestyle", width: 1400 },
-  { file: "banners/lifestyle.jpg", query: "modern luxury living room bright", width: 2000 },
-  { file: "hero/hero-1.jpg", query: "premium modern lifestyle shopping elegant", width: 2000 },
+  { file: "hero/hero-1.jpg", query: "modern boutique living room interior warm natural light", width: 2200, ratio: 0.55 },
+  { file: "banners/lifestyle.jpg", query: "contemporary home lifestyle interior morning light", width: 2000, ratio: 0.75 },
+  { file: "banners/about.jpg", query: "modern home office desk lifestyle elegant", width: 1800, ratio: 0.75 },
+  { file: "banners/featured.jpg", query: "styled kitchen countertop ceramic cookware", width: 1600, ratio: 0.75 },
+  { file: "instagram/1.jpg", query: "curated living room vignette interior design", width: 1200, ratio: 1 },
+  { file: "instagram/2.jpg", query: "morning kitchen coffee lifestyle photography", width: 1200, ratio: 1 },
+  { file: "instagram/3.jpg", query: "minimal workspace desk soft natural light", width: 1200, ratio: 1 },
+  { file: "instagram/4.jpg", query: "beauty skincare flatlay lifestyle", width: 1200, ratio: 1 },
+  { file: "instagram/5.jpg", query: "dining table setting ceramic plates", width: 1200, ratio: 1 },
+  { file: "instagram/6.jpg", query: "weekend lifestyle home interior plants", width: 1200, ratio: 1 },
 ];
 
 function sleep(ms) {
@@ -77,7 +83,7 @@ async function searchPhotos(accessKey, query, perPage = 3) {
 
 async function downloadImage(url) {
   const res = await fetch(url, {
-    headers: { "User-Agent": "DLKSECommLLC/1.0 (image-setup)" },
+    headers: { "User-Agent": "KAB17HoldingsLLC/1.0 (image-setup)" },
     redirect: "follow",
   });
   if (!res.ok) throw new Error(`Download HTTP ${res.status}`);
@@ -86,8 +92,8 @@ async function downloadImage(url) {
   return buf;
 }
 
-async function saveFromPhoto(photo, dest, width) {
-  const url = `${photo.urls.regular}&w=${width}&h=${Math.round(width * 1.25)}&fit=crop&q=85`;
+async function saveFromPhoto(photo, dest, width, ratio = 1.25) {
+  const url = `${photo.urls.regular}&w=${width}&h=${Math.round(width * ratio)}&fit=crop&q=80`;
   const buf = await downloadImage(url);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, buf);
@@ -106,7 +112,7 @@ async function main() {
   let success = 0;
   let failed = 0;
 
-  console.log("=== New product images ===\n");
+  console.log("=== New KAB17 product images ===\n");
   for (let i = 0; i < NEW_PRODUCTS.length; i++) {
     const product = NEW_PRODUCTS[i];
     process.stdout.write(`[${i + 1}/${NEW_PRODUCTS.length}] ${product.slug}... `);
@@ -130,7 +136,7 @@ async function main() {
     await sleep(1200);
   }
 
-  console.log("\n=== Banners / hero ===\n");
+  console.log("\n=== Hero / lifestyle / Instagram ===\n");
   for (const target of BANNER_TARGETS) {
     process.stdout.write(`${target.file}... `);
     try {
@@ -139,10 +145,7 @@ async function main() {
       if (!fresh.length) throw new Error("No photos");
       const photo = fresh[0];
       const dest = path.join(PUBLIC, target.file);
-      const url = `${photo.urls.regular}&w=${target.width}&h=${Math.round(target.width * 0.65)}&fit=crop&q=85`;
-      const buf = await downloadImage(url);
-      fs.mkdirSync(path.dirname(dest), { recursive: true });
-      fs.writeFileSync(dest, buf);
+      await saveFromPhoto(photo, dest, target.width, target.ratio);
       usedPhotoIds.add(photo.id);
       success++;
       console.log("✓");
