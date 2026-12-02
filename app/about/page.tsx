@@ -32,7 +32,7 @@ export default function AboutPage() {
               and lasting design.
             </p>
             <p className="mt-4">
-              Based in Ridgewood, New Jersey, we partner with trusted suppliers to offer premium
+              We partner with trusted suppliers to offer premium
               products without compromise. Every piece in our catalog is chosen with intention, and
               our team is dedicated to making your shopping experience curated, polished, and seamless
               from browsing to checkout.
