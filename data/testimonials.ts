@@ -7,7 +7,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     text: "The CloudSilence ANC Headphones feels well made and looks even better in person. Bluetooth 5.3 multipoint, fold-flat travel case — every detail works the way it should.",
     image: "/products/noise-cancelling-headphones-1.jpg",
-    location: "Ridgewood, NJ",
+    location: "Austin, TX",
   },
   {
     id: "2",
